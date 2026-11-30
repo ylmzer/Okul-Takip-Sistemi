@@ -2159,11 +2159,22 @@ body.dark-mode .editor-side select option {
 }
 
 body.dark-mode .editor-tools {
-  background: rgba(15, 23, 42, 0.72) !important;
-  border: 1px solid rgba(148, 163, 184, 0.16) !important;
-  border-radius: 10px !important;
-  padding: 5px 6px !important;
-  gap: 3px !important;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95)) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-radius: 12px !important;
+  padding: 7px 10px !important;
+  gap: 5px !important;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.28) !important;
+  align-items: center !important;
+}
+
+body.dark-mode .editor-tools .editor-tool-divider {
+  display: inline-block !important;
+  width: 1px !important;
+  height: 20px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+  margin: 0 3px !important;
+  flex-shrink: 0 !important;
 }
 
 body.dark-mode .editor-tools button,
@@ -2173,18 +2184,100 @@ body.dark-mode .editor-tools .list-picker-wrapper button.list-picker-btn,
 body.dark-mode .editor-tools .table-picker-wrapper button.table-picker-btn,
 body.dark-mode .editor-tools .color-picker-btn,
 body.dark-mode .editor-tools button.link-btn {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: 1px solid transparent !important;
-  color: #cbd5e1 !important;
-  border-radius: 6px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 6px !important;
-  font-size: 0.78rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  color: #e2e8f0 !important;
+  border-radius: 8px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 7px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease !important;
+}
+
+body.dark-mode .editor-tools button svg,
+body.dark-mode .editor-tools label svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+body.dark-mode .editor-tools button[data-command="undo"],
+body.dark-mode .editor-tools button[data-command="redo"] {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .editor-tools button.paste-plain-btn {
+  color: #fcd34d !important;
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.24) !important;
+}
+
+body.dark-mode .editor-tools button.paste-plain-btn:hover {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fde68a !important;
+}
+
+body.dark-mode .editor-tools button[data-command="removeFormat"] {
+  color: #fda4af !important;
+}
+
+body.dark-mode .editor-tools button[data-command="removeFormat"]:hover {
+  background: rgba(244, 63, 94, 0.18) !important;
+  border-color: rgba(251, 113, 133, 0.4) !important;
+  color: #fecdd3 !important;
+}
+
+body.dark-mode .editor-tools .list-picker-wrapper button.list-picker-btn,
+body.dark-mode .editor-tools button[data-command="justifyLeft"],
+body.dark-mode .editor-tools button[data-command="justifyCenter"],
+body.dark-mode .editor-tools button[data-command="justifyRight"],
+body.dark-mode .editor-tools button[data-command="outdent"],
+body.dark-mode .editor-tools button[data-command="indent"] {
+  color: #67e8f9 !important;
+}
+
+body.dark-mode .editor-tools .color-picker-btn .fore-color-glyph {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  font-size: 0.9rem !important;
+  line-height: 1 !important;
+  padding: 0 2px 2px !important;
+  border-bottom: 2.5px solid #38bdf8 !important;
+  color: #f8fafc !important;
+}
+
+body.dark-mode .editor-tools .color-picker-btn.back-color-btn {
+  color: #fde047 !important;
+}
+
+body.dark-mode .editor-tools .table-picker-wrapper button.table-picker-btn {
+  color: #60a5fa !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+}
+
+body.dark-mode .editor-tools button.link-btn {
+  color: #c4b5fd !important;
+  background: rgba(139, 92, 246, 0.1) !important;
+  border-color: rgba(167, 139, 250, 0.24) !important;
+}
+
+body.dark-mode .editor-tools label[title="Görsel ekle"] {
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(52, 211, 153, 0.24) !important;
 }
 
 body.dark-mode .editor-tools button:hover,
@@ -2193,39 +2286,62 @@ body.dark-mode .editor-tools .list-picker-wrapper button.list-picker-btn:hover,
 body.dark-mode .editor-tools .table-picker-wrapper button.table-picker-btn:hover,
 body.dark-mode .editor-tools .color-picker-btn:hover,
 body.dark-mode .editor-tools button.link-btn:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(148, 163, 184, 0.2) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(148, 163, 184, 0.36) !important;
   color: #ffffff !important;
+  transform: translateY(-1px) !important;
 }
 
 body.dark-mode .editor-tools button.is-active,
-body.dark-mode .editor-tools button[aria-pressed="true"] {
-  background: rgba(45, 212, 191, 0.16) !important;
-  background-color: rgba(45, 212, 191, 0.16) !important;
-  border-color: rgba(45, 212, 191, 0.35) !important;
-  color: #5eead4 !important;
+body.dark-mode .editor-tools button[aria-pressed="true"],
+body.dark-mode .editor-tools .list-picker-wrapper button.list-picker-btn.is-active,
+body.dark-mode .editor-tools .list-picker-wrapper button.list-picker-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.34), rgba(13, 148, 136, 0.28)) !important;
+  background-color: rgba(20, 184, 166, 0.32) !important;
+  border-color: rgba(45, 212, 191, 0.72) !important;
+  color: #99f6e4 !important;
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 2px 8px rgba(20, 184, 166, 0.24) !important;
 }
 
 body.dark-mode .editor-tools select.font-size-select {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border-color: rgba(148, 163, 184, 0.2) !important;
-  color: #e2e8f0 !important;
-  padding: 0 6px !important;
+  background: rgba(15, 23, 42, 0.75) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+  padding: 0 8px !important;
+  min-width: 52px !important;
+  font-weight: 700 !important;
 }
 
 body.dark-mode .editor-tools button.journal-entry-tool-btn {
   color: #5eead4 !important;
-  background: rgba(20, 184, 166, 0.1) !important;
-  border-color: rgba(45, 212, 191, 0.24) !important;
-  padding: 0 8px !important;
+  background: rgba(20, 184, 166, 0.14) !important;
+  border-color: rgba(45, 212, 191, 0.34) !important;
+  padding: 0 10px !important;
   font-weight: 700 !important;
 }
 
 body.dark-mode .editor-tools button.journal-entry-tool-btn:hover {
-  background: rgba(20, 184, 166, 0.2) !important;
-  border-color: rgba(45, 212, 191, 0.45) !important;
-  color: #99f6e4 !important;
+  background: rgba(20, 184, 166, 0.26) !important;
+  border-color: rgba(45, 212, 191, 0.58) !important;
+  color: #ccfbf1 !important;
+}
+
+body.dark-mode .rich-editor {
+  line-height: 1.65 !important;
+  font-size: 14.5px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.dark-mode .rich-editor:focus {
+  border-color: rgba(45, 212, 191, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
+}
+
+body.dark-mode .rich-editor ul,
+body.dark-mode .rich-editor ol {
+  padding-left: 24px !important;
+  margin: 6px 0 !important;
 }
 
 body.dark-mode .color-picker-popup,

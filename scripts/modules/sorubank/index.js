@@ -66,6 +66,47 @@ function setActiveEditorForToolbar(toolbar) {
   activeRichEditor = toolbar.classList.contains("compact-tools") ? els.answerContent : els.questionContent;
 }
 
+const TOOLBAR_STATE_COMMANDS = new Set(["bold", "italic", "underline", "strikeThrough", "insertUnorderedList", "insertOrderedList", "justifyLeft", "justifyCenter", "justifyRight"]);
+
+function syncToolbarActiveStates(toolbar = activeToolbar) {
+  if (!toolbar) return;
+  toolbar.querySelectorAll("[data-command]").forEach((button) => {
+    const cmd = button.dataset.command;
+    if (!TOOLBAR_STATE_COMMANDS.has(cmd)) return;
+    let active = false;
+    try {
+      active = Boolean(document.queryCommandState(cmd));
+    } catch (_) {
+      active = false;
+    }
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+document.querySelectorAll(".editor-tools .paste-plain-btn").forEach((button) => {
+  button.addEventListener("mousedown", (event) => {
+    activateEditorForToolbar(button.closest(".editor-tools"));
+    event.preventDefault();
+  });
+  button.addEventListener("click", async () => {
+    setActiveEditorForToolbar(button.closest(".editor-tools"));
+    focusActiveEditor();
+    try {
+      const plainText = await navigator.clipboard.readText();
+      if (plainText) {
+        document.execCommand("insertText", false, plainText);
+        activeRichEditor?.normalize();
+        saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
+        syncToolbarActiveStates(activeToolbar);
+      }
+    } catch (_) {
+      alert("Tarayıcı pano erişimine izin vermedi. Ctrl+Shift+V kısayolunu kullanabilirsiniz.");
+    }
+  });
+});
+
 document.querySelectorAll(".editor-tools [data-command]").forEach((button) => {
   button.addEventListener("mousedown", (event) => {
     activateEditorForToolbar(button.closest(".editor-tools"));
@@ -74,6 +115,7 @@ document.querySelectorAll(".editor-tools [data-command]").forEach((button) => {
   button.addEventListener("click", () => {
     setActiveEditorForToolbar(button.closest(".editor-tools"));
     runEditorCommand(button.dataset.command);
+    syncToolbarActiveStates(button.closest(".editor-tools"));
   });
 });
 
@@ -86,6 +128,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       activeToolbar = document.querySelector(".editor-tools.compact-tools");
     }
     saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
   });
   editor.addEventListener("mouseup", () => {
     activeRichEditor = editor;
@@ -95,6 +138,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       activeToolbar = document.querySelector(".editor-tools.compact-tools");
     }
     saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
   });
   editor.addEventListener("keyup", () => {
     activeRichEditor = editor;
@@ -104,6 +148,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       activeToolbar = document.querySelector(".editor-tools.compact-tools");
     }
     saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
   });
   editor.addEventListener("keydown", (event) => {
     if (event.key !== "Backspace" && event.key !== "Delete") return;
@@ -144,6 +189,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       normalizeLineMergeFormattingToDefault(editor);
     } else {
       saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
     }
     editor._mergeDeleteAtBlockBoundary = false;
   });
@@ -295,6 +341,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       document.execCommand("insertText", false, text);
     }
     saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
   });
 });
 
@@ -568,6 +615,7 @@ function initTablePickers() {
           activeRichEditor = els.questionContent;
         }
         saveEditorSelection();
+    syncToolbarActiveStates(activeToolbar);
         e.preventDefault();
       });
       
