@@ -7600,6 +7600,42 @@ body.dark-mode .basket-qa th {
   font-weight: 700 !important;
 }
 
+#examView .exam-summary {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#examView .exam-summary .summary-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+}
+
+#examView .exam-summary .summary-actions button {
+  width: auto !important;
+  min-width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 8px 14px !important;
+}
+
+#examView .selected-item {
+  grid-template-columns: 32px minmax(0, 1fr) auto !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+}
+
+#examView .selected-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
 /* Baski ve Word Onizleme Penceresi */
 #printPreviewDialog {
   width: min(1040px, calc(100vw - 28px)) !important;

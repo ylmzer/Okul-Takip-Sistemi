@@ -218,7 +218,8 @@ function distributeRemainingAnswerSpace(answerSpaces, remainingSpace, { isTwoCol
   }
 
   let remaining = remainingSpace;
-  for (let pass = 0; pass < 3 && remaining > 1; pass += 1) {
+  for (let pass = 0; pass < 4 && remaining > 2; pass += 1) {
+    const ignoreCap = pass === 3;
     const growable = answerSpaces
       .map(space => {
         const currentMinHeight = parseFloat(window.getComputedStyle(space).minHeight) || 0;
@@ -227,12 +228,15 @@ function distributeRemainingAnswerSpace(answerSpaces, remainingSpace, { isTwoCol
         return {
           space,
           currentMinHeight,
-          room: Number.isFinite(maxHeight) ? Math.max(0, maxHeight - currentMinHeight) : remaining,
+          room: !ignoreCap && Number.isFinite(maxHeight) ? Math.max(0, maxHeight - currentMinHeight) : remaining,
           weight
         };
       })
       .filter(item => item.room > 0);
-    if (!growable.length) break;
+    if (!growable.length) {
+      if (pass < 3) continue;
+      break;
+    }
 
     const totalWeight = growable.reduce((total, item) => total + item.weight, 0);
     let used = 0;
@@ -495,19 +499,28 @@ function buildPrintDocument(mode) {
       startIdx: 0
     });
   } else if (pageTarget === "two") {
-    // Force exactly 2 pages, split equally
-    let half = Math.ceil(selected.length / 2);
-    if (isTwoColLayout && half < selected.length && half % 2 !== 0) {
-      half += 1;
+    // Force 2 pages, balanced by measured height rather than raw count
+    const totalHeight = selected.reduce((sum, q) => sum + (measuredHeights[q.id] || 100), 0);
+    let bestSplit = Math.ceil(selected.length / 2);
+    let bestDiff = Infinity;
+    let runningHeight = 0;
+    for (let idx = 1; idx < selected.length; idx += 1) {
+      runningHeight += (measuredHeights[selected[idx - 1].id] || 100);
+      if (isTwoColLayout && idx % 2 !== 0) continue;
+      const diff = Math.abs(runningHeight - (totalHeight - runningHeight));
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestSplit = idx;
+      }
     }
     pagesQuestions.push({
-      questions: selected.slice(0, half),
+      questions: selected.slice(0, bestSplit),
       startIdx: 0
     });
-    if (half < selected.length) {
+    if (bestSplit < selected.length) {
       pagesQuestions.push({
-        questions: selected.slice(half),
-        startIdx: half
+        questions: selected.slice(bestSplit),
+        startIdx: bestSplit
       });
     }
   } else {
@@ -651,13 +664,12 @@ function buildPrintDocument(mode) {
     }));
     const baseSpaces = answerSizes.map(size => size.base);
     
-    // In two-column layout, calculate total required height based on the tallest column
+    // In two-column layout, rows pair side-by-side (0+1, 2+3...), so total height is the sum of row maxes
     let pageBaseSpaceNeeded = 0;
     if (isTwoColLayout) {
-      const half = Math.ceil(baseSpaces.length / 2);
-      const col1Base = baseSpaces.slice(0, half).reduce((a, b) => a + b, 0);
-      const col2Base = baseSpaces.slice(half).reduce((a, b) => a + b, 0);
-      pageBaseSpaceNeeded = Math.max(col1Base, col2Base);
+      for (let i = 0; i < baseSpaces.length; i += 2) {
+        pageBaseSpaceNeeded += Math.max(baseSpaces[i] || 0, baseSpaces[i + 1] || 0);
+      }
     } else {
       pageBaseSpaceNeeded = baseSpaces.reduce((a, b) => a + b, 0);
     }
