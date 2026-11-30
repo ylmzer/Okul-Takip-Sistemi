@@ -2005,7 +2005,41 @@ function openPrintPreview(mode = "exam") {
   if (els.printPreviewTitle) {
     els.printPreviewTitle.textContent = labels[mode] || "Önizleme";
   }
-  els.printPreviewContent.innerHTML = els.printExamArea.innerHTML;
+
+  const wordBodyHtml = prepareWordPrintHtml();
+  const previewStyles = `${wordDocumentStyles()}
+    html, body { background: #334155 !important; margin: 0 !important; padding: 16px !important; box-sizing: border-box; }
+    .WordSection1 { display: flex; flex-direction: column; align-items: center; }
+    .print-document { width: 210mm; max-width: 100%; margin: 0 auto; }
+    .print-page {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #000000;
+      padding: 10mm 12mm !important;
+      margin: 0 auto 18px !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      border-radius: 3px;
+    }
+    .print-page:last-child { margin-bottom: 0 !important; }
+    .official-heading { text-align: center !important; }
+    .official-heading p { text-align: center !important; }
+  `;
+
+  const iframe = document.createElement("iframe");
+  iframe.className = "print-preview-iframe";
+  iframe.title = labels[mode] || "Önizleme";
+  iframe.style.width = "100%";
+  iframe.style.height = "100%";
+  iframe.style.border = "0";
+  iframe.style.display = "block";
+  iframe.style.background = "#334155";
+  iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${previewStyles}</style></head><body><div class="WordSection1">${wordBodyHtml}</div></body></html>`;
+
+  els.printPreviewContent.innerHTML = "";
+  els.printPreviewContent.appendChild(iframe);
   if (!els.printPreviewDialog.open) {
     els.printPreviewDialog.showModal();
   }

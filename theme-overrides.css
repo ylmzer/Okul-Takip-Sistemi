@@ -7632,10 +7632,16 @@ body.dark-mode .basket-qa th {
   gap: 8px !important;
 }
 
+.print-preview-topbar .course-dialog-close-btn {
+  position: static !important;
+  margin-left: 4px !important;
+  flex-shrink: 0 !important;
+}
+
 .print-preview-stage {
   flex: 1 !important;
-  overflow-y: auto !important;
-  padding: 20px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
   background: #334155 !important;
 }
 
