@@ -1306,39 +1306,6 @@ function nodeHasBoldContextWithin(node, root) {
   return false;
 }
 
-function blockContentIsFullyBold(block) {
-  if (!block) return false;
-  const nodes = meaningfulEditorNodes(block);
-  return nodes.length > 0 && nodes.every((node) => nodeHasBoldContextWithin(node, block));
-}
-
-function blockEndsWithBoldFormatting(block) {
-  if (!block) return false;
-  if (blockNeedsNormalWeightWrapper(block)) return true;
-  const nodes = meaningfulEditorNodes(block);
-  const lastNode = nodes[nodes.length - 1];
-  return Boolean(lastNode && nodeHasBoldContextWithin(lastNode, block));
-}
-
-function stripBoldFormattingFromBlock(block) {
-  if (!block) return;
-  const boldElements = Array.from(block.querySelectorAll("b, strong"));
-  boldElements.forEach(unwrapEditorElement);
-  [block, ...Array.from(block.querySelectorAll("*"))].forEach((element) => {
-    if (element.style) element.style.fontWeight = "";
-  });
-}
-
-function blockNeedsNormalWeightWrapper(block) {
-  if (!block) return false;
-  if (isEditorBoldElement(block)) return true;
-  try {
-    return isBoldFontWeightValue(window.getComputedStyle(block).fontWeight);
-  } catch (_) {
-    return false;
-  }
-}
-
 function cleanEditorFormattingFragment(fragment) {
   if (!fragment) return;
   const elements = [
