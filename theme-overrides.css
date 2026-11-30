@@ -2330,7 +2330,24 @@ body.dark-mode .editor-tools button.journal-entry-tool-btn:hover {
 body.dark-mode .rich-editor {
   line-height: 1.65 !important;
   font-size: 14.5px !important;
+  color: #f1f5f9 !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body.dark-mode .rich-editor p,
+body.dark-mode .rich-editor div,
+body.dark-mode .rich-editor span,
+body.dark-mode .rich-editor li,
+body.dark-mode .rich-editor strong,
+body.dark-mode .rich-editor b,
+body.dark-mode .rich-editor em,
+body.dark-mode .rich-editor u,
+body.dark-mode .rich-editor s {
+  color: inherit;
+}
+
+body.dark-mode .rich-editor p {
+  margin: 0 0 4px 0;
 }
 
 body.dark-mode .rich-editor:focus {
