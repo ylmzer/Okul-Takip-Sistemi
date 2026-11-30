@@ -7321,44 +7321,48 @@ dialog::backdrop {
 
   .print-answer {
     display: block !important;
-    white-space: pre-wrap !important;
+    white-space: normal !important;
     font-size: 11pt;
     line-height: 1.18;
   }
 
   .print-answer-heading {
-    margin: 0 0 6px;
+    margin: 0 0 3px;
     font-size: 11pt;
-    line-height: 1.18;
+    line-height: 1.16;
     font-weight: 700;
   }
 
+  .print-question.print-answer-item {
+    margin-bottom: 8px;
+  }
+
   .print-answer-label {
-    margin: 5px 0 2px;
+    margin: 3px 0 2px;
     font-size: 11pt;
     line-height: 1.16;
     font-weight: 700;
   }
 
   .print-answer-question-line {
-    margin: 0 0 4px;
+    margin: 0 0 3px;
     font-size: 11pt;
-    line-height: 1.22;
+    line-height: 1.2;
     font-weight: 400;
   }
 
   .print-answer p,
   .print-answer div {
     display: block !important;
-    margin: 4px 0 !important;
-    white-space: pre-wrap !important;
+    margin: 2px 0 !important;
+    white-space: normal !important;
   }
 
   .print-answer ul,
   .print-answer ol {
     display: block !important;
-    margin: 6px 0 !important;
-    padding-left: 20px !important;
+    margin: 2px 0 !important;
+    padding-left: 18px !important;
   }
 
   .print-answer li {

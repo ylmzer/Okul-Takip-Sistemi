@@ -1036,41 +1036,44 @@ function wordDocumentStyles() {
       font-weight: normal;
     }
     .print-answer-heading {
-      margin: 0 0 6pt;
+      margin: 0 0 3pt;
       font-size: 11pt;
-      line-height: 1.18;
+      line-height: 1.16;
       font-weight: bold;
     }
+    .print-question.print-answer-item {
+      margin: 0 0 7pt;
+    }
     .print-answer-label {
-      margin: 5pt 0 2pt;
+      margin: 3pt 0 2pt;
       font-size: 11pt;
       line-height: 1.16;
       font-weight: bold;
     }
     .print-answer-question-line {
-      margin: 0 0 4pt;
+      margin: 0 0 3pt;
       font-size: 11pt;
-      line-height: 1.22;
+      line-height: 1.2;
       font-weight: normal;
     }
     .print-answer {
       display: block;
-      white-space: pre-wrap;
+      white-space: normal;
       font-size: 11pt;
       line-height: 1.18;
     }
     .print-answer p,
     .print-answer div {
       display: block;
-      margin: 4px 0;
-      white-space: pre-wrap;
+      margin: 2pt 0;
+      white-space: normal;
     }
     .print-answer ul,
     .print-answer ol {
-      margin: 6px 0;
-      padding-left: 20px;
+      margin: 2pt 0;
+      padding-left: 18px;
     }
-    .print-answer li { margin: 4px 0; }
+    .print-answer li { margin: 1.5pt 0; }
     .print-question-content table,
     .print-answer table {
       width: 100%;

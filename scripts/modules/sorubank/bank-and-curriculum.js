@@ -648,18 +648,21 @@ function renderQuestionSupplements(question, mode = "exam") {
 }
 
 function answerKeyHtml(question) {
+  const cleanedAnswer = typeof cleanEditorHtmlForSave === "function"
+    ? cleanEditorHtmlForSave(question.answer || "")
+    : (question.answer || "");
   if (question.type === "multipleChoice") {
     const correct = question.choices.find((choice) => choice.id === question.correctChoiceId);
-    return `<p><strong>Doğru seçenek:</strong> ${correct ? `${correct.label}) ${escapeHtml(correct.text)}` : "-"}</p>${question.answer || ""}`;
+    return `<p><strong>Doğru seçenek:</strong> ${correct ? `${correct.label}) ${escapeHtml(correct.text)}` : "-"}</p>${cleanedAnswer}`;
   }
   if (question.type === "trueFalse") {
-    return `<p><strong>Doğru cevap:</strong> ${question.correctBoolean ? "Doğru" : "Yanlış"}</p>${question.answer || ""}`;
+    return `<p><strong>Doğru cevap:</strong> ${question.correctBoolean ? "Doğru" : "Yanlış"}</p>${cleanedAnswer}`;
   }
   if (question.type === "shortAnswer") {
     const answers = question.acceptedAnswers.length ? question.acceptedAnswers.map(escapeHtml).join(", ") : "-";
-    return `<p><strong>Kabul edilen cevaplar:</strong> ${answers}</p>${question.answer || ""}`;
+    return `<p><strong>Kabul edilen cevaplar:</strong> ${answers}</p>${cleanedAnswer}`;
   }
-  return question.answer || "<p>Cevap eklenmedi.</p>";
+  return cleanedAnswer || "<p>Cevap eklenmedi.</p>";
 }
 
 function renderCourseOptions() {
