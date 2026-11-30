@@ -2345,13 +2345,50 @@ body.dark-mode .rich-editor ol {
 }
 
 body.dark-mode .color-picker-popup,
-body.dark-mode .table-picker-popup {
+body.dark-mode .table-picker-popup,
+body.dark-mode .list-picker-popup {
   background: #0f172a !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.6) !important;
+}
+
+body.dark-mode .list-style-option {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 6px !important;
+}
+
+body.dark-mode .list-style-option:hover {
+  background: rgba(45, 212, 191, 0.22) !important;
+  border-color: rgba(45, 212, 191, 0.55) !important;
+  color: #99f6e4 !important;
 }
 
 body.dark-mode .table-picker-title {
-  color: #94a3b8 !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .table-picker-cell {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+body.dark-mode .table-picker-cell.is-active {
+  background: rgba(45, 212, 191, 0.35) !important;
+  border-color: #2dd4bf !important;
+}
+
+body.dark-mode .table-picker-custom-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .table-picker-custom-btn:hover {
+  background: rgba(45, 212, 191, 0.2) !important;
+  border-color: rgba(45, 212, 191, 0.5) !important;
+  color: #99f6e4 !important;
 }
 
 /* --- Kazanımlar Ekranı Konu/Kazanım Kartları Koyu Tema Uyumu --- */
