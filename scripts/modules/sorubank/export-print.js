@@ -881,8 +881,11 @@ function downloadBlob(blob, fileName) {
 function wordDocumentStyles() {
   return `
     @page WordSection1 {
-      size: 595.3pt 841.9pt;
-      margin: 22.7pt 34pt 22.7pt 34pt;
+      size: 21.0cm 29.7cm;
+      margin: 0.8cm 1.2cm 0.8cm 1.2cm;
+      mso-header-margin: 0.4cm;
+      mso-footer-margin: 0.4cm;
+      mso-paper-source: 0;
     }
     div.WordSection1 { page: WordSection1; }
     body {
@@ -1036,44 +1039,62 @@ function wordDocumentStyles() {
       font-weight: normal;
     }
     .print-answer-heading {
-      margin: 0 0 3pt;
-      font-size: 11pt;
-      line-height: 1.16;
+      margin: 0 0 2pt;
+      mso-margin-top-alt: 0pt;
+      mso-margin-bottom-alt: 2pt;
+      font-size: 10.5pt;
+      line-height: 1.15;
       font-weight: bold;
     }
     .print-question.print-answer-item {
-      margin: 0 0 7pt;
+      margin: 0 0 5pt;
+      page-break-inside: auto;
+      break-inside: auto;
     }
     .print-answer-label {
-      margin: 3pt 0 2pt;
-      font-size: 11pt;
-      line-height: 1.16;
+      margin: 2pt 0 1pt;
+      mso-margin-top-alt: 2pt;
+      mso-margin-bottom-alt: 1pt;
+      font-size: 10.5pt;
+      line-height: 1.15;
       font-weight: bold;
     }
     .print-answer-question-line {
-      margin: 0 0 3pt;
-      font-size: 11pt;
-      line-height: 1.2;
+      margin: 0 0 2pt;
+      mso-margin-top-alt: 0pt;
+      mso-margin-bottom-alt: 2pt;
+      font-size: 10.5pt;
+      line-height: 1.15;
       font-weight: normal;
     }
     .print-answer {
       display: block;
       white-space: normal;
-      font-size: 11pt;
-      line-height: 1.18;
+      font-size: 10.5pt;
+      line-height: 1.15;
     }
     .print-answer p,
     .print-answer div {
       display: block;
-      margin: 2pt 0;
+      margin: 1pt 0;
+      mso-margin-top-alt: 1pt;
+      mso-margin-bottom-alt: 1pt;
       white-space: normal;
+      line-height: 1.15;
     }
     .print-answer ul,
     .print-answer ol {
-      margin: 2pt 0;
+      margin: 1.5pt 0;
+      mso-margin-top-alt: 1pt;
+      mso-margin-bottom-alt: 1pt;
       padding-left: 18px;
     }
-    .print-answer li { margin: 1.5pt 0; }
+    .print-answer li {
+      margin: 1pt 0;
+      mso-margin-top-alt: 0.5pt;
+      mso-margin-bottom-alt: 0.5pt;
+      line-height: 1.15;
+    }
     .print-question-content table,
     .print-answer table {
       width: 100%;
@@ -1656,8 +1677,17 @@ function normalizeWordStudentInfo(root) {
 }
 
 function normalizeWordPageBreaks(root) {
-  root.querySelectorAll(".print-page").forEach((page, index) => {
-    page.style.pageBreakAfter = index === root.querySelectorAll(".print-page").length - 1 ? "auto" : "always";
+  const isAnswerKeyOnly = Boolean(root.querySelector(".print-answer-item"));
+  const pages = root.querySelectorAll(".print-page");
+  pages.forEach((page, index) => {
+    if (isAnswerKeyOnly) {
+      page.style.pageBreakAfter = "auto";
+      page.style.breakAfter = "auto";
+      page.style.pageBreakBefore = "auto";
+      page.style.breakBefore = "auto";
+      return;
+    }
+    page.style.pageBreakAfter = index === pages.length - 1 ? "auto" : "always";
     if (index > 0) {
       page.style.pageBreakBefore = "always";
       page.style.breakBefore = "page";
