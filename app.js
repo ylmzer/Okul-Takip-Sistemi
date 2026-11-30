@@ -2907,7 +2907,54 @@ function stripHtml(html) {
 }
 
 function cleanEditorHtmlForSave(html) {
-  return String(html || "").replace(/\u200b/g, "");
+  const raw = String(html || "").replace(/\u200b/g, "").trim();
+  if (!raw) return "";
+  const container = document.createElement("div");
+  container.innerHTML = raw;
+
+  const isEmptyNode = (node) => {
+    if (!node) return true;
+    if (node.nodeType === Node.TEXT_NODE) {
+      return !node.textContent.replace(/\u00a0/g, " ").trim();
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return true;
+    if (["IMG", "TABLE", "HR", "IFRAME", "SVG", "VIDEO"].includes(node.tagName)) return false;
+    if (node.querySelector("img, table, hr, iframe, svg, video")) return false;
+    return !node.textContent.replace(/\u00a0/g, " ").trim();
+  };
+
+  // Baştaki ve sondaki gereksiz boş satırları/blokları temizle
+  while (container.firstChild && isEmptyNode(container.firstChild)) {
+    container.firstChild.remove();
+  }
+  while (container.lastChild && isEmptyNode(container.lastChild)) {
+    container.lastChild.remove();
+  }
+
+  // İçeride ardışık 2'den fazla boş blok/br varsa en fazla 1 boş satıra indir
+  let consecutiveEmpty = 0;
+  Array.from(container.childNodes).forEach((node) => {
+    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") {
+      consecutiveEmpty += 1;
+      if (consecutiveEmpty > 1) node.remove();
+      return;
+    }
+    if (node.nodeType === Node.ELEMENT_NODE && ["P", "DIV"].includes(node.tagName) && isEmptyNode(node)) {
+      consecutiveEmpty += 1;
+      if (consecutiveEmpty > 1) node.remove();
+      return;
+    }
+    if (!(node.nodeType === Node.TEXT_NODE && !node.textContent.trim())) {
+      consecutiveEmpty = 0;
+    }
+  });
+
+  // Tekrar sondaki boşluk kalıntılarını temizle
+  while (container.lastChild && isEmptyNode(container.lastChild)) {
+    container.lastChild.remove();
+  }
+
+  return container.innerHTML.trim();
 }
 
 function escapeHtml(value) {

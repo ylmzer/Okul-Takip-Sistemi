@@ -76,23 +76,90 @@ function answerWritingSpaceSize(question, { compact = false, study = false } = {
     };
   }
 
-  const answerHtml = answerKeyHtml(question);
-  const answerText = stripHtml(answerHtml).replace(/\s+/g, " ").trim();
-  const answerLength = answerText.length;
-  const blockCount = (answerHtml.match(/<\/p>|<br\s*\/?>|<li\b|<\/div>|<\/tr>/gi) || []).length;
-  const hasStructuredAnswer = /<table\b|<ol\b|<ul\b|<img\b/i.test(answerHtml);
-  const maxBase = compact ? 230 : 315;
+  const rawAnswer = typeof cleanEditorHtmlForSave === "function"
+    ? cleanEditorHtmlForSave(question.answer || "")
+    : String(question.answer || "").trim();
+  const acceptedList = Array.isArray(question.acceptedAnswers) ? question.acceptedAnswers.filter(Boolean) : [];
 
-  let base = Math.max(min, Math.ceil(answerLength * (compact ? 0.42 : 0.5)));
-  base += Math.min(compact ? 34 : 52, blockCount * (compact ? 7 : 10));
-  if (hasStructuredAnswer) base += compact ? 18 : 30;
-  base = Math.min(maxBase, Math.max(min, base));
+  if (question.type === "multipleChoice" || question.type === "trueFalse") {
+    return { base: min, min, weight: 0.7, max: min + 14 };
+  }
+
+  const probe = document.createElement("div");
+  probe.innerHTML = rawAnswer || (acceptedList.length ? acceptedList.join(", ") : "");
+  const plainText = (probe.textContent || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  const tableRows = probe.querySelectorAll("tr").length;
+  const listItems = probe.querySelectorAll("li").length;
+  const images = probe.querySelectorAll("img").length;
+  const hasStructuredAnswer = tableRows > 0 || listItems > 0 || images > 0;
+
+  if (!plainText && !hasStructuredAnswer) {
+    const fallbackBase = question.type === "shortAnswer"
+      ? min
+      : Math.max(min, compact ? (study ? 42 : 52) : (study ? 54 : 68));
+    return {
+      base: fallbackBase,
+      min,
+      weight: 1,
+      max: Math.max(fallbackBase, fallbackBase + (compact ? 45 : 75))
+    };
+  }
+
+  const charsPerLine = compact ? 30 : 58;
+  const lineHeightPx = compact ? (study ? 14 : 17) : (study ? 17 : 21);
+  const padPx = compact ? 10 : 14;
+
+  // Paragraflar / satırlar ve liste maddeleri üzerinden gerçekçi el yazısı satır sayısı
+  let estimatedLines = 0;
+  if (listItems > 0) {
+    probe.querySelectorAll("li").forEach((li) => {
+      const liLen = (li.textContent || "").replace(/\s+/g, " ").trim().length;
+      if (liLen > 0) estimatedLines += Math.max(1, Math.ceil(liLen / charsPerLine));
+    });
+  }
+
+  // Tablo ve liste dışındaki metin bloklarını ölç
+  const cloneForText = probe.cloneNode(true);
+  cloneForText.querySelectorAll("table, ul, ol").forEach((node) => node.remove());
+  const blockNodes = cloneForText.querySelectorAll("p, div, h1, h2, h3, h4, h5, h6");
+  if (blockNodes.length > 0) {
+    blockNodes.forEach((blk) => {
+      if (blk.querySelector("p, div")) return;
+      const tLen = (blk.textContent || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().length;
+      if (tLen > 0) estimatedLines += Math.max(1, Math.ceil(tLen / charsPerLine));
+    });
+  } else {
+    const leftoverLen = (cloneForText.textContent || "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().length;
+    if (leftoverLen > 0) {
+      estimatedLines += Math.max(1, Math.ceil(leftoverLen / charsPerLine));
+    }
+  }
+
+  // <br> ile ayrılmış satırları da hesaba kat (ardışık boş olmayan)
+  const brCount = cloneForText.querySelectorAll("br").length;
+  if (brCount > 0 && estimatedLines <= 1 && plainText.length > 0) {
+    estimatedLines += Math.min(brCount, 6);
+  }
+
+  let base = padPx + estimatedLines * lineHeightPx;
+  if (tableRows > 0) {
+    base += tableRows * (compact ? 17 : 21) + (compact ? 12 : 16);
+  }
+  if (images > 0) {
+    base += images * (compact ? 45 : 70);
+  }
+  if (question.type === "shortAnswer") {
+    base = Math.min(base, compact ? 64 : 84);
+  }
+
+  const maxBase = compact ? 235 : 330;
+  base = Math.min(maxBase, Math.max(min, Math.round(base)));
 
   return {
     base,
     min,
-    weight: Math.max(0.8, Math.min(3, base / min)),
-    max: Math.max(base, Math.min(compact ? 280 : 360, base + (compact ? 70 : 115)))
+    weight: Math.max(0.8, Math.min(3, base / Math.max(1, min))),
+    max: Math.max(base, Math.min(compact ? 280 : 370, base + (compact ? 65 : 105)))
   };
 }
 
