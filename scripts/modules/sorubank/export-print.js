@@ -1988,6 +1988,29 @@ function prepareWordPrintHtml() {
   return clone.outerHTML;
 }
 
+let activePrintPreviewMode = "exam";
+
+function openPrintPreview(mode = "exam") {
+  if (!buildPrintDocument(mode)) return;
+  activePrintPreviewMode = mode;
+  if (!els.printPreviewDialog || !els.printPreviewContent) {
+    exportWordDocument(mode);
+    return;
+  }
+  const labels = {
+    exam: "Sınav Kağıdı Önizleme",
+    answer: "Cevap Anahtarı Önizleme",
+    analysis: "Sınav Analiz Raporu Önizleme"
+  };
+  if (els.printPreviewTitle) {
+    els.printPreviewTitle.textContent = labels[mode] || "Önizleme";
+  }
+  els.printPreviewContent.innerHTML = els.printExamArea.innerHTML;
+  if (!els.printPreviewDialog.open) {
+    els.printPreviewDialog.showModal();
+  }
+}
+
 function exportWordDocument(mode) {
   if (!buildPrintDocument(mode)) return;
 

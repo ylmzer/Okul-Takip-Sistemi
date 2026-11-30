@@ -442,8 +442,9 @@ document.querySelectorAll(".link-btn").forEach((button) => {
   });
 });
 
-[els.searchInput, els.topicFilter].forEach((control) => {
+[els.searchInput, els.topicFilter, els.typeFilter, els.scopeFilter, els.basketStateFilter].filter(Boolean).forEach((control) => {
   control.addEventListener("input", renderQuestions);
+  control.addEventListener("change", renderQuestions);
 });
 
 els.questionCourse.addEventListener("change", () => {
@@ -459,9 +460,17 @@ els.questionTopic.addEventListener("change", () => renderCurriculumSelectors(els
 
 document.querySelector("#randomPickBtn").addEventListener("click", randomPick);
 document.querySelector("#clearExamBtn").addEventListener("click", clearSelectedForCurrentCourse);
-document.querySelector("#wordExamBtn").addEventListener("click", () => exportWordDocument("exam"));
-document.querySelector("#wordAnswerBtn").addEventListener("click", () => exportWordDocument("answer"));
-document.querySelector("#wordAnalysisBtn").addEventListener("click", () => exportWordDocument("analysis"));
+document.querySelector("#wordExamBtn").addEventListener("click", () => openPrintPreview("exam"));
+document.querySelector("#wordAnswerBtn").addEventListener("click", () => openPrintPreview("answer"));
+document.querySelector("#wordAnalysisBtn").addEventListener("click", () => openPrintPreview("analysis"));
+if (els.closePrintPreviewBtn) els.closePrintPreviewBtn.addEventListener("click", () => els.printPreviewDialog?.close());
+if (els.printPreviewWordBtn) els.printPreviewWordBtn.addEventListener("click", () => exportWordDocument(activePrintPreviewMode));
+if (els.printPreviewPrintBtn) {
+  els.printPreviewPrintBtn.addEventListener("click", () => {
+    if (els.printPreviewDialog?.open) els.printPreviewDialog.close();
+    window.print();
+  });
+}
 els.saveExamArchiveBtn.addEventListener("click", () => saveExamArchive());
 els.saveExamArchiveAsBtn.addEventListener("click", () => saveExamArchive({ forceNew: true }));
 els.loadExamArchiveBtn.addEventListener("click", loadExamArchive);

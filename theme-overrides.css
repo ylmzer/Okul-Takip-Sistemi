@@ -7492,4 +7492,180 @@ body.dark-mode .basket-qa th {
   border-color: rgba(148, 163, 184, 0.2) !important;
 }
 
+/* --- Soru Havuzu & Sinav Olustur UX Iyilestirmeleri --- */
+.bank-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: flex-end !important;
+}
+
+.bank-toolbar .search-field {
+  flex: 1 1 220px !important;
+  min-width: 190px !important;
+}
+
+.bank-toolbar > label:not(.search-field) {
+  min-width: 145px !important;
+}
+
+.question-card-unified-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+.question-card-unified-actions .card-btn {
+  flex: 0 0 auto !important;
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  min-height: 30px !important;
+}
+
+.question-card-unified-actions .quick-points {
+  margin-left: auto !important;
+  gap: 4px !important;
+}
+
+.question-card-unified-actions .quick-points input {
+  width: 48px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 2px 6px !important;
+  text-align: center !important;
+}
+
+.question-card-unified-actions .delete-question-btn {
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+}
+
+/* Sinav Olustur: Otomatik Secim Kompakt & Secili Sorular On Planda */
+.random-collapsible {
+  margin-bottom: 12px !important;
+  padding: 10px 14px !important;
+}
+
+.random-collapsible-summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  color: #5eead4 !important;
+}
+
+.random-collapsible-summary small {
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+}
+
+.random-form-inline {
+  display: grid !important;
+  grid-template-columns: 95px repeat(3, minmax(0, 1fr)) auto !important;
+  gap: 8px !important;
+  align-items: end !important;
+  margin-top: 10px !important;
+}
+
+.exam-layout-prioritized {
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+.exam-layout-prioritized .selected-panel {
+  margin-top: 0 !important;
+}
+
+.preview-exam-action {
+  background: linear-gradient(135deg, #0d9488, #0f766e) !important;
+  color: #ffffff !important;
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  font-weight: 700 !important;
+}
+
+.preview-answer-action {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+  font-weight: 700 !important;
+}
+
+/* Baski ve Word Onizleme Penceresi */
+#printPreviewDialog {
+  width: min(1040px, calc(100vw - 28px)) !important;
+  max-width: 1040px !important;
+  height: min(94vh, 960px) !important;
+  max-height: 94vh !important;
+  padding: 0 !important;
+}
+
+.print-preview-body {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+.print-preview-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 18px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+}
+
+.print-preview-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.print-preview-stage {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 20px !important;
+  background: #334155 !important;
+}
+
+.print-preview-stage .print-document {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+
+.print-preview-stage .print-page {
+  width: 210mm !important;
+  max-width: 100% !important;
+  min-height: 297mm !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 10mm 12mm !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 4px !important;
+}
+
+.print-preview-stage .print-page * {
+  color: #000000;
+}
+
+@media (max-width: 980px) {
+  .random-form-inline,
+  .exam-layout-prioritized {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 

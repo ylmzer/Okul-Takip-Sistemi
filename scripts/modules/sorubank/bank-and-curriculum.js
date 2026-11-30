@@ -148,6 +148,10 @@ function renderMetrics() {
 
 function filteredQuestions() {
   const term = els.searchInput.value.trim().toLocaleLowerCase("tr-TR");
+  const typeVal = els.typeFilter ? els.typeFilter.value : "";
+  const scopeVal = els.scopeFilter ? els.scopeFilter.value : "";
+  const basketVal = els.basketStateFilter ? els.basketStateFilter.value : "";
+  const basketSet = new Set(basketIdsForCourse());
   return questionsForCurrentCourse().filter((question) => {
     const haystack = [
       stripHtml(question.content),
@@ -160,9 +164,14 @@ function filteredQuestions() {
       question.acceptedAnswers.join(" "),
       question.tags.join(",")
     ].join(" ").toLocaleLowerCase("tr-TR");
+    const qScope = question.examTerm && question.examNumber ? `${question.examTerm}-${question.examNumber}` : "none";
+    const inBasket = basketSet.has(question.id);
     return (
       (!term || haystack.includes(term)) &&
-      (!els.topicFilter.value || question.topic === els.topicFilter.value)
+      (!els.topicFilter.value || question.topic === els.topicFilter.value) &&
+      (!typeVal || question.type === typeVal) &&
+      (!scopeVal || qScope === scopeVal) &&
+      (!basketVal || (basketVal === "inBasket" ? inBasket : !inBasket))
     );
   });
 }
@@ -202,17 +211,14 @@ function renderQuestions() {
       <div class="question-meta">
         <span class="chip">${questionTypes[question.type]}</span>
         <span class="chip">${escapeHtml(question.topic || "Birim yok")}</span>
-        <span class="chip chip-points">${question.points} puan</span>
         ${examScopeLabel(question) ? `<span class="chip chip-scope">${escapeHtml(examScopeLabel(question))}</span>` : ""}
       </div>
       <div class="question-preview">${question.content}${renderQuestionSupplements(question, "bank")}</div>
-      <div class="card-actions">
-        <button class="card-btn card-btn-primary" type="button" data-action="toggle">${isSelected ? "Sınavdan çıkar" : "Sınava ekle"}</button>
-        <button class="card-btn card-btn-soft" type="button" data-action="preview">Soru-cevap</button>
-        <button class="card-btn card-btn-plain" type="button" data-action="edit">Düzenle</button>
-      </div>
-      <div class="question-card-footer">
-        <label class="quick-points">
+      <div class="question-card-footer question-card-unified-actions">
+        <button class="card-btn card-btn-primary" type="button" data-action="toggle">${isSelected ? "✓ Sınavda" : "+ Sınava ekle"}</button>
+        <button class="card-btn card-btn-soft" type="button" data-action="preview" title="Soru ve cevabı önizle">Önizle</button>
+        <button class="card-btn card-btn-plain" type="button" data-action="edit" title="Soruyu düzenle">Düzenle</button>
+        <label class="quick-points" title="Soru puanı">
           <span>Puan</span>
           <input type="number" min="1" value="${question.points}" data-action="points" />
         </label>

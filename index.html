@@ -32,7 +32,7 @@
     <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg" />
     <link rel="apple-touch-icon" href="icons/icon-192.svg" />
     <link rel="stylesheet" href="./styles.css?v=117" />
-    <link rel="stylesheet" href="./theme-overrides.css?v=162" />
+    <link rel="stylesheet" href="./theme-overrides.css?v=163" />
     <link rel="stylesheet" href="./scripts/modules/student-tracking/styles.css?v=3" />
     <link rel="stylesheet" href="./scripts/modules/system-admin/styles.css?v=1" />
     <link rel="stylesheet" href="./scripts/modules/skill-training/styles.css?v=12" />
@@ -919,7 +919,6 @@
         </header>
 
         <nav class="tabs" aria-label="Çalışma alanı">
-          <button class="tab" data-view="question" type="button">Soru editörü</button>
           <button class="tab is-active" data-view="bank" type="button">Soru havuzu</button>
           <button class="tab" data-view="curriculum" type="button">Kazanımlar</button>
           <button class="tab" data-view="exam" type="button">Sınav oluştur</button>
@@ -927,7 +926,7 @@
         </nav>
 
         <section class="view is-active" id="bankView">
-          <div class="toolbar">
+          <div class="toolbar bank-toolbar">
             <label class="search-field">
               <span>Arama</span>
               <input id="searchInput" type="search" placeholder="Soru, öğrenme birimi, kazanım ara" />
@@ -935,6 +934,37 @@
             <label>
               <span>Öğrenme birimi</span>
               <select id="topicFilter"></select>
+            </label>
+            <label>
+              <span>Soru türü</span>
+              <select id="typeFilter">
+                <option value="">Tüm türler</option>
+                <option value="open">Klasik / açık uçlu</option>
+                <option value="multipleChoice">Çoktan seçmeli</option>
+                <option value="trueFalse">Doğru / yanlış</option>
+                <option value="shortAnswer">Kısa cevap</option>
+              </select>
+            </label>
+            <label>
+              <span>Sınav kapsamı</span>
+              <select id="scopeFilter">
+                <option value="">Tüm kapsamlar</option>
+                <option value="1-1">1. Dönem 1. Yazılı</option>
+                <option value="1-2">1. Dönem 2. Yazılı</option>
+                <option value="1-3">1. Dönem 3. Yazılı</option>
+                <option value="2-1">2. Dönem 1. Yazılı</option>
+                <option value="2-2">2. Dönem 2. Yazılı</option>
+                <option value="2-3">2. Dönem 3. Yazılı</option>
+                <option value="none">Kapsamsız</option>
+              </select>
+            </label>
+            <label>
+              <span>Sınav durumu</span>
+              <select id="basketStateFilter">
+                <option value="">Tümü</option>
+                <option value="inBasket">Sınavda seçili</option>
+                <option value="notInBasket">Seçilmemiş</option>
+              </select>
             </label>
             <button class="secondary-action file-action bank-import-action" id="bankOpenImportWizardBtn" type="button" title="Word/PDF/Metin dosyasından soru aktar" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
               <span aria-hidden="true">DOCX</span>
@@ -981,47 +1011,57 @@
             <div><strong id="metricExamCount">0</strong><span>Seçili soru</span></div>
             <div><strong id="metricTotalPoints">0</strong><span>Toplam puan</span></div>
             <div class="summary-actions">
-              <button class="secondary-action word-export-action" id="wordExamBtn" type="button" title="Sınavı Word dosyası olarak indir">Sınav kağıdı</button>
-              <button class="secondary-action word-export-action" id="wordAnswerBtn" type="button" title="Cevap anahtarını Word dosyası olarak indir">Cevap kağıdı</button>
+              <button class="primary-action preview-exam-action" id="wordExamBtn" type="button" title="Sınav kağıdını önizle, yazdır veya Word olarak indir">Sınav kağıdı</button>
+              <button class="secondary-action preview-answer-action" id="wordAnswerBtn" type="button" title="Cevap anahtarını önizle, yazdır veya Word olarak indir">Cevap kağıdı</button>
               <button class="secondary-action word-export-action" id="wordAnalysisBtn" type="button" title="Analiz raporunu Word dosyası olarak indir">Analiz raporu</button>
             </div>
           </div>
-          <div class="exam-layout">
-            <section class="builder-panel">
-              <div class="panel-heading skill-form-title">
+
+          <details class="builder-panel random-collapsible">
+            <summary class="random-collapsible-summary">
+              <span>Otomatik seçim — Rastgele sınav hazırla</span>
+              <small>Öğrenme birimi, zorluk veya dönem kapsamına göre hızlı soru ekle</small>
+            </summary>
+            <div class="random-form random-form-inline">
+              <label>
+                <span>Soru sayısı</span>
+                <input id="randomCount" type="number" min="1" value="5" />
+              </label>
+              <label>
+                <span>Öğrenme birimi</span>
+                <select id="randomTopic"></select>
+              </label>
+              <label>
+                <span>Zorluk</span>
+                <select id="randomDifficulty">
+                  <option value="">Karışık</option>
+                  <option value="Kolay">Kolay</option>
+                  <option value="Orta">Orta</option>
+                  <option value="Zor">Zor</option>
+                </select>
+              </label>
+              <label>
+                <span>Sınav kapsamı</span>
+                <select id="randomScope">
+                  <option value="">Tüm sorular</option>
+                  <option value="current">Seçili dönem/yazılı</option>
+                </select>
+              </label>
+              <button class="primary-action" id="randomPickBtn" type="button">Rastgele seç</button>
+            </div>
+          </details>
+
+          <div class="exam-layout exam-layout-prioritized">
+            <div class="selected-panel">
+              <div class="panel-heading">
                 <div>
-                  <p class="eyebrow">Otomatik seçim</p>
-                  <h2>Rastgele sınav hazırla</h2>
+                  <p class="eyebrow">Seçili sorular</p>
+                  <h2>Sınav taslağı</h2>
                 </div>
+                <button class="ghost-action" id="clearExamBtn" type="button">Seçimi temizle</button>
               </div>
-              <div class="random-form">
-                <label>
-                  <span>Soru sayısı</span>
-                  <input id="randomCount" type="number" min="1" value="5" />
-                </label>
-                <label>
-                  <span>Öğrenme birimi</span>
-                  <select id="randomTopic"></select>
-                </label>
-                <label>
-                  <span>Zorluk</span>
-                  <select id="randomDifficulty">
-                    <option value="">Karışık</option>
-                    <option value="Kolay">Kolay</option>
-                    <option value="Orta">Orta</option>
-                    <option value="Zor">Zor</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Sınav kapsamı</span>
-                  <select id="randomScope">
-                    <option value="">Tüm sorular</option>
-                    <option value="current">Seçili dönem/yazılı</option>
-                  </select>
-                </label>
-                <button class="primary-action" id="randomPickBtn" type="button">Rastgele seç</button>
-              </div>
-            </section>
+              <div class="selected-list" id="selectedList"></div>
+            </div>
 
             <section class="builder-panel">
               <div class="panel-heading skill-form-title">
@@ -1098,17 +1138,6 @@
                 </label>
               </div>
             </section>
-          </div>
-
-          <div class="selected-panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Seçili sorular</p>
-                <h2>Sınav taslağı</h2>
-              </div>
-              <button class="ghost-action" id="clearExamBtn" type="button">Seçimi temizle</button>
-            </div>
-            <div class="selected-list" id="selectedList"></div>
           </div>
 
           <div class="selected-panel printable-analysis-panel">
@@ -5294,6 +5323,23 @@
       </div>
     </dialog>
 
+    <dialog id="printPreviewDialog" class="basket-dialog print-preview-dialog">
+      <div class="dialog-body print-preview-body">
+        <div class="print-preview-topbar">
+          <div>
+            <p class="eyebrow" style="margin:0;">Baskı ve Word Önizleme</p>
+            <h2 id="printPreviewTitle" style="margin:2px 0 0; font-size:1.1rem;">Sınav Kağıdı Önizleme</h2>
+          </div>
+          <div class="print-preview-actions">
+            <button class="primary-action" id="printPreviewPrintBtn" type="button">Yazdır / PDF</button>
+            <button class="secondary-action word-export-action" id="printPreviewWordBtn" type="button">Word (.doc) İndir</button>
+            <button class="course-dialog-close-btn" id="closePrintPreviewBtn" type="button" aria-label="Önizlemeyi Kapat">&#215;</button>
+          </div>
+        </div>
+        <div class="print-preview-stage" id="printPreviewContent"></div>
+      </div>
+    </dialog>
+
     <section class="print-area" id="printExamArea" aria-hidden="true"></section>
 
     <!-- Diğer modüller için Evrensel Mobil Gezinme FAB ve Paneli -->
@@ -5560,19 +5606,19 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./scripts/core/module-registry.js?v=1"></script>
-    <script src="./app.js?v=169"></script>
+    <script src="./app.js?v=170"></script>
     <script src="./scripts/core/cloud-sync.js?v=1"></script>
     <script src="./scripts/modules/settings/backup.js?v=1"></script>
-    <script src="./scripts/modules/sorubank/bank-and-curriculum.js?v=2"></script>
+    <script src="./scripts/modules/sorubank/bank-and-curriculum.js?v=3"></script>
     <script src="./scripts/modules/sorubank/journal-and-editor.js?v=3"></script>
-    <script src="./scripts/modules/sorubank/export-print.js?v=4"></script>
+    <script src="./scripts/modules/sorubank/export-print.js?v=5"></script>
     <script src="./scripts/modules/skill-training/holidays-and-views.js?v=1"></script>
     <script src="./scripts/modules/skill-training/reports.js?v=6"></script>
     <script src="./scripts/modules/skill-training/management.js?v=3"></script>
     <script src="./scripts/modules/settings/index.js?v=9"></script>
     <script src="./scripts/modules/course-tracking/index.js?v=9"></script>
     <script src="./scripts/modules/annual-plan/index.js?v=17"></script>
-    <script src="./scripts/modules/sorubank/index.js?v=10"></script>
+    <script src="./scripts/modules/sorubank/index.js?v=11"></script>
     <script src="./scripts/modules/skill-training/index.js?v=41"></script>
     <script src="./scripts/modules/student-tracking/index.js?v=16"></script>
     <script src="./scripts/modules/system-admin/index.js?v=1"></script>
