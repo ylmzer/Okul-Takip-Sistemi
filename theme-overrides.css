@@ -6874,12 +6874,14 @@ body.dark-mode .delete-question-btn:hover {
 }
 
 #questionEditorDialog .editor-main > label,
+#questionEditorDialog .editor-main > .rich-label,
 #questionEditorDialog .editor-main .answer-box {
   display: grid !important;
   gap: 6px !important;
 }
 
 #questionEditorDialog .editor-main > label span,
+#questionEditorDialog .editor-main > .rich-label > span,
 #questionEditorDialog .editor-main .answer-box > span {
   font-size: 0.78rem !important;
   font-weight: 650 !important;
