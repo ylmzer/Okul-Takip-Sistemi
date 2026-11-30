@@ -2007,6 +2007,9 @@ function openPrintPreview(mode = "exam") {
   }
 
   const wordBodyHtml = prepareWordPrintHtml();
+  const previewBodyHtml = wordBodyHtml.includes("print-page")
+    ? wordBodyHtml
+    : `<div class="print-page">${wordBodyHtml}</div>`;
   const previewStyles = `${wordDocumentStyles()}
     html, body { background: #334155 !important; margin: 0 !important; padding: 16px !important; box-sizing: border-box; }
     .WordSection1 { display: flex; flex-direction: column; align-items: center; }
@@ -2036,7 +2039,7 @@ function openPrintPreview(mode = "exam") {
   iframe.style.border = "0";
   iframe.style.display = "block";
   iframe.style.background = "#334155";
-  iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${previewStyles}</style></head><body><div class="WordSection1">${wordBodyHtml}</div></body></html>`;
+  iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${previewStyles}</style></head><body><div class="WordSection1">${previewBodyHtml}</div></body></html>`;
 
   els.printPreviewContent.innerHTML = "";
   els.printPreviewContent.appendChild(iframe);
