@@ -1394,6 +1394,9 @@ function splitFormattingAncestorsAtCaret(editor, { unwrapTrailing = false } = {}
   let parent = anchor.parentElement;
 
   while (parent && parent !== editor) {
+    if (EDITOR_BLOCK_BOUNDARY_TAGS.has(parent.tagName)) {
+      break;
+    }
     if (!isEditorInlineFormattingElement(parent)) {
       parent = parent.parentElement;
       continue;
@@ -1401,8 +1404,10 @@ function splitFormattingAncestorsAtCaret(editor, { unwrapTrailing = false } = {}
 
     const grandParent = parent.parentNode;
     const trailingNodes = [];
-    while (anchor.nextSibling) {
-      trailingNodes.push(anchor.nextSibling);
+    let nextNode = anchor.nextSibling;
+    while (nextNode) {
+      trailingNodes.push(nextNode);
+      nextNode = nextNode.nextSibling;
     }
 
     grandParent.insertBefore(anchor, parent.nextSibling);
@@ -1558,21 +1563,9 @@ function editorBlockPeer(block, direction) {
 
 function moveBlockChildrenAtBoundary(sourceBlock, targetBlock, direction) {
   const marker = document.createTextNode("");
-  const shouldStripMovedBold = blockContentIsFullyBold(sourceBlock) && blockEndsWithBoldFormatting(targetBlock);
-  const shouldWrapMovedContent = blockNeedsNormalWeightWrapper(targetBlock);
-  if (shouldStripMovedBold) {
-    stripBoldFormattingFromBlock(sourceBlock);
-  }
   targetBlock.appendChild(marker);
-  const movedContainer = shouldWrapMovedContent ? document.createElement("span") : targetBlock;
-  if (shouldWrapMovedContent) {
-    movedContainer.style.fontWeight = "normal";
-  }
   while (sourceBlock.firstChild) {
-    movedContainer.appendChild(sourceBlock.firstChild);
-  }
-  if (shouldWrapMovedContent && movedContainer.childNodes.length) {
-    targetBlock.appendChild(movedContainer);
+    targetBlock.appendChild(sourceBlock.firstChild);
   }
   sourceBlock.remove();
   restoreCaretAtNodePosition(marker);

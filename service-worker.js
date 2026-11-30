@@ -1,4 +1,4 @@
-const CACHE_NAME = "ots-pwa-v90";
+const CACHE_NAME = "ots-pwa-v91";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -15,12 +15,12 @@ const APP_SHELL = [
   "./scripts/core/cloud-sync.js?v=1",
   "./scripts/modules/settings/backup.js?v=1",
   "./scripts/modules/sorubank/bank-and-curriculum.js?v=1",
-  "./scripts/modules/sorubank/journal-and-editor.js?v=1",
+  "./scripts/modules/sorubank/journal-and-editor.js?v=2",
   "./scripts/modules/sorubank/export-print.js?v=1",
   "./scripts/modules/skill-training/holidays-and-views.js?v=1",
   "./scripts/modules/skill-training/reports.js?v=6",
   "./scripts/modules/skill-training/management.js?v=3",
-  "./scripts/modules/sorubank/index.js?v=8",
+  "./scripts/modules/sorubank/index.js?v=9",
   "./scripts/modules/skill-training/index.js?v=41",
   "./scripts/modules/student-tracking/index.js?v=16",
   "./scripts/modules/annual-plan/index.js?v=17",

@@ -210,8 +210,15 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
       
       // Clean headers, script, style, link tags
       doc.querySelectorAll("style, link, meta, title, script").forEach((item) => item.remove());
+      doc.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading) => {
+        const p = doc.createElement("p");
+        while (heading.firstChild) {
+          p.appendChild(heading.firstChild);
+        }
+        heading.replaceWith(p);
+      });
       
-      const allElements = doc.querySelectorAll("*");
+      const allElements = Array.from(doc.querySelectorAll("*"));
       allElements.forEach((el) => {
         // 1. Google Docs normal-weight bold tag unwrap
         if (el.tagName === "B" || el.tagName === "STRONG") {
@@ -229,7 +236,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
         }
         
         // 2. Convert CSS-based formatting (from Word, etc.) into semantic tags
-        if (el.style) {
+        if (["SPAN", "FONT", "A", "MARK", "SMALL"].includes(el.tagName) && el.style) {
           const fw = el.style.fontWeight;
           const fs = el.style.fontStyle;
           const td = el.style.textDecoration;
@@ -268,7 +275,7 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
         } else {
           if (el.style) {
             el.style.fontFamily = "";
-            el.style.fontSize = "";
+            el.style.fontSize = ""; el.style.fontWeight = "";
             el.style.color = "";
             el.style.backgroundColor = "";
           }
@@ -281,7 +288,9 @@ document.querySelectorAll(".rich-editor").forEach((editor) => {
         }
       });
       
+      Array.from(doc.querySelectorAll("span, font")).forEach((el) => { const p = el.parentNode; if (!p) return; while (el.firstChild) p.insertBefore(el.firstChild, el); el.remove(); });
       document.execCommand("insertHTML", false, doc.body.innerHTML);
+      editor.normalize();
     } else {
       document.execCommand("insertText", false, text);
     }
