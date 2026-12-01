@@ -649,8 +649,22 @@ function moveSkillReportMonth(offset) {
   }
 }
 
+function sortSkillReportBusinessIds(ids) {
+  return [...ids].sort((idA, idB) => {
+    const nameA = String(getSkillBusiness(idA)?.name || "");
+    const nameB = String(getSkillBusiness(idB)?.name || "");
+    return nameA.localeCompare(nameB, "tr-TR", { numeric: true, sensitivity: "base" });
+  });
+}
+
+function sortSkillReportStudents(students) {
+  return [...students].sort((a, b) =>
+    String(a?.name || "").localeCompare(String(b?.name || ""), "tr-TR", { numeric: true, sensitivity: "base" })
+  );
+}
+
 function getSelectedReportBusinessIds() {
-  return selectedSkillIds(els.skillReportAssignmentList, "[data-skill-report-business]");
+  return sortSkillReportBusinessIds(selectedSkillIds(els.skillReportAssignmentList, "[data-skill-report-business]"));
 }
 
 function getReportDateRange() {
@@ -856,12 +870,12 @@ function getSkillSchoolForReport(coordinator) {
 
 function getGradeReportBusinessIds() {
   const selectedIds = getSelectedReportBusinessIds();
-  return selectedIds.length ? selectedIds : skillState.businesses.map((business) => business.id);
+  return sortSkillReportBusinessIds(selectedIds.length ? selectedIds : skillState.businesses.map((business) => business.id));
 }
 
 function getFlexibleReportBusinessIds() {
   const selectedIds = getSelectedReportBusinessIds();
-  return selectedIds.length ? selectedIds : skillState.businesses.map((business) => business.id);
+  return sortSkillReportBusinessIds(selectedIds.length ? selectedIds : skillState.businesses.map((business) => business.id));
 }
 
 function getGradeTermLabel() {
@@ -1017,7 +1031,7 @@ function getDailyGuidanceEntries(ids, startDate, endDate) {
   return ids.flatMap((businessId) => {
     const business = getSkillBusiness(businessId);
     const coordinator = skillState.coordinators.find((item) => item.businessId === businessId);
-    const students = skillState.students.filter((student) => student.businessId === businessId);
+    const students = sortSkillReportStudents(skillState.students.filter((student) => student.businessId === businessId));
     const reportSchool = getSkillSchoolForReport(coordinator);
     const deputyName = getSkillDeputyForReport(coordinator);
     const matchingDates = coordinator?.day
@@ -1235,7 +1249,7 @@ function getMonthlyGuidanceEntries(ids, startDate, endDate) {
   return ids.map((businessId) => {
     const business = getSkillBusiness(businessId);
     const coordinator = skillState.coordinators.find((item) => item.businessId === businessId);
-    const students = skillState.students.filter((student) => student.businessId === businessId);
+    const students = sortSkillReportStudents(skillState.students.filter((student) => student.businessId === businessId));
     const reportSchool = getSkillSchoolForReport(coordinator);
     const matchingDates = coordinator?.day
       ? dates.filter((date) => {
@@ -2580,7 +2594,7 @@ function buildAbsenceReportHtml() {
     const coordinator = skillState.coordinators.find((item) => item.businessId === businessId);
     const reportSchool = getSkillSchoolForReport(coordinator);
     const deputyName = getSkillDeputyForReport(coordinator);
-    const students = skillState.students.filter((student) => student.businessId === businessId);
+    const students = sortSkillReportStudents(skillState.students.filter((student) => student.businessId === businessId));
     const dayHeads = dates.map((date) => `<th class="day-col date-head ${isMutedReportDate(date) ? "muted-day" : ""}" rowspan="2"><span>${escapeHtml(getSkillReportDayHeader(date))}</span></th>`).join("");
     const isHalf = perPage === 2;
     const dayColWidth = isHalf
