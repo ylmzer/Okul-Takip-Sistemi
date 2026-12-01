@@ -7572,10 +7572,80 @@ body.dark-mode .basket-qa th {
 }
 
 .question-card-unified-actions .delete-question-btn {
-  min-height: 27px !important;
-  padding: 4px 7px !important;
-  font-size: 0.72rem !important;
+  min-height: 24px !important;
+  padding: 2px 7px !important;
+  font-size: 0.7rem !important;
   flex: 0 0 auto !important;
+}
+
+/* Kompakt Soru Havuzu Kartlari */
+#bankView .question-grid {
+  gap: 10px !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+}
+
+#bankView .question-card {
+  padding: 10px 11px !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  border-radius: 10px !important;
+}
+
+#bankView .question-card .question-select {
+  top: 9px !important;
+  right: 9px !important;
+}
+
+#bankView .question-card .question-meta {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding-right: 24px !important;
+  overflow: hidden !important;
+}
+
+#bankView .question-card .question-meta .chip {
+  font-size: 0.67rem !important;
+  padding: 2px 6px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 135px !important;
+  flex-shrink: 1 !important;
+}
+
+#bankView .question-card .question-meta .chip:first-child,
+#bankView .question-card .question-meta .chip-scope {
+  flex-shrink: 0 !important;
+}
+
+#bankView .question-card .question-preview {
+  font-size: 0.84rem !important;
+  line-height: 1.38 !important;
+  margin: 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.75em !important;
+}
+
+#bankView .question-card-unified-actions {
+  padding-top: 6px !important;
+}
+
+#bankView .question-card-unified-actions .card-btn {
+  min-height: 24px !important;
+  padding: 2px 6px !important;
+  font-size: 0.7rem !important;
+}
+
+#bankView .question-card-unified-actions .quick-points input {
+  height: 24px !important;
+  min-height: 24px !important;
+  width: 34px !important;
+  font-size: 0.72rem !important;
 }
 
 /* Sinav Olustur: Otomatik Secim Kompakt & Secili Sorular On Planda */
