@@ -7495,25 +7495,40 @@ body.dark-mode .basket-qa th {
 /* --- Soru Havuzu & Sinav Olustur UX Iyilestirmeleri --- */
 .bank-toolbar {
   display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
   align-items: flex-end !important;
 }
 
 .bank-toolbar .search-field {
-  flex: 1 1 220px !important;
-  min-width: 190px !important;
+  flex: 1 1 160px !important;
+  min-width: 140px !important;
 }
 
 .bank-toolbar > label:not(.search-field) {
-  min-width: 145px !important;
+  flex: 0 1 135px !important;
+  min-width: 108px !important;
+}
+
+.bank-toolbar .bank-import-action {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0 12px !important;
+  height: 36px !important;
+}
+
+@media (max-width: 1120px) {
+  .bank-toolbar {
+    flex-wrap: wrap !important;
+  }
 }
 
 .question-card-unified-actions {
   display: flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 5px !important;
   margin-top: auto !important;
   padding-top: 8px !important;
   border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
@@ -7521,27 +7536,38 @@ body.dark-mode .basket-qa th {
 
 .question-card-unified-actions .card-btn {
   flex: 0 0 auto !important;
-  padding: 5px 10px !important;
-  font-size: 0.78rem !important;
-  min-height: 30px !important;
+  padding: 4px 8px !important;
+  font-size: 0.74rem !important;
+  min-height: 28px !important;
+  white-space: nowrap !important;
 }
 
 .question-card-unified-actions .quick-points {
   margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
   gap: 4px !important;
+  font-size: 0.72rem !important;
+}
+
+.question-card-unified-actions .quick-points span {
+  font-size: 0.72rem !important;
 }
 
 .question-card-unified-actions .quick-points input {
-  width: 48px !important;
+  width: 42px !important;
   height: 28px !important;
   min-height: 28px !important;
-  padding: 2px 6px !important;
+  padding: 2px 4px !important;
   text-align: center !important;
+  font-size: 0.76rem !important;
 }
 
 .question-card-unified-actions .delete-question-btn {
   min-height: 28px !important;
-  padding: 4px 10px !important;
+  padding: 4px 8px !important;
+  font-size: 0.74rem !important;
+  flex: 0 0 auto !important;
 }
 
 /* Sinav Olustur: Otomatik Secim Kompakt & Secili Sorular On Planda */
