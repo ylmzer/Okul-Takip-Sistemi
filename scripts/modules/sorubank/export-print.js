@@ -1225,10 +1225,9 @@ function wordDocumentStyles() {
       width: 100%;
       table-layout: fixed;
       border-collapse: collapse;
-      margin-top: 6pt;
-    }
-    .word-grid-table {
       border: 0.75pt solid #000;
+      margin-top: 6pt;
+      margin-bottom: 4pt;
     }
     .word-grid-table tr,
     .word-two-column-table tr,
@@ -1985,6 +1984,35 @@ function wrapWordSingleColumnQuestions(root) {
   });
 }
 
+function normalizeWordAnswerBlocks(root) {
+  root.querySelectorAll(".print-answer").forEach((answerEl) => {
+    // 1. Unwrap inline spans/b/strong that wrap block elements (div/p/ul/ol), which Word collapses inline
+    let unwrapped = true;
+    while (unwrapped) {
+      unwrapped = false;
+      answerEl.querySelectorAll("span, strong, b, em, i, u").forEach((inlineEl) => {
+        if (!inlineEl.querySelector("div, p, ul, ol, table")) return;
+        const parent = inlineEl.parentNode;
+        if (!parent) return;
+        while (inlineEl.firstChild) {
+          parent.insertBefore(inlineEl.firstChild, inlineEl);
+        }
+        inlineEl.remove();
+        unwrapped = true;
+      });
+    }
+
+    // 2. Lift <br> out of empty/wrapper inline tags so Word respects line breaks
+    answerEl.querySelectorAll("strong > br, b > br, span > br").forEach((br) => {
+      const parent = br.parentElement;
+      if (!parent || !parent.parentNode) return;
+      if (parent.childNodes.length === 1) {
+        parent.replaceWith(br);
+      }
+    });
+  });
+}
+
 function prepareWordPrintHtml() {
   const printDocument = els.printExamArea.querySelector(".print-document");
   if (!printDocument) return "";
@@ -1994,6 +2022,7 @@ function prepareWordPrintHtml() {
   normalizeWordStudentInfo(clone);
   normalizeWordContentTables(clone);
   normalizeWordQuestionLines(clone);
+  normalizeWordAnswerBlocks(clone);
   normalizeWordAnswerSpaces(clone);
   wrapWordSingleColumnQuestions(clone);
   convertWordQuestionsToTable(clone);
