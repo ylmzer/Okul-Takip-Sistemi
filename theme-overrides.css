@@ -7925,4 +7925,35 @@ body.dark-mode .basket-qa th {
   color: #ccfbf1 !important;
 }
 
+#examView .selected-points.points-stepper {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: auto !important;
+}
+
+#examView .selected-points.points-stepper input {
+  width: 42px !important;
+  min-width: 42px !important;
+  flex: 0 0 42px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+#examView .selected-points.points-stepper .points-step-btn {
+  width: 26px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  flex: 0 0 26px !important;
+}
+
+#examView .selected-actions button[data-action="remove"] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 5px 10px !important;
+  white-space: nowrap !important;
+}
+
 
