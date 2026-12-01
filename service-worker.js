@@ -1,10 +1,10 @@
-const CACHE_NAME = "ots-pwa-v106";
+const CACHE_NAME = "ots-pwa-v107";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css?v=117",
   "./scripts/modules/student-tracking/styles.css?v=3",
-  "./theme-overrides.css?v=166",
+  "./theme-overrides.css?v=167",
   "./scripts/modules/system-admin/styles.css?v=1",
   "./scripts/modules/skill-training/styles.css?v=12",
   "./scripts/modules/annual-plan/styles.css?v=1",

@@ -7501,20 +7501,26 @@ body.dark-mode .basket-qa th {
 }
 
 .bank-toolbar .search-field {
-  flex: 1 1 160px !important;
-  min-width: 140px !important;
+  flex: 1 1 130px !important;
+  min-width: 120px !important;
 }
 
 .bank-toolbar > label:not(.search-field) {
-  flex: 0 1 135px !important;
-  min-width: 108px !important;
+  flex: 0 1 142px !important;
+  min-width: 105px !important;
+}
+
+.bank-toolbar > label:not(.search-field) select {
+  padding: 0 22px 0 8px !important;
+  font-size: 0.78rem !important;
 }
 
 .bank-toolbar .bank-import-action {
   flex: 0 0 auto !important;
   white-space: nowrap !important;
-  padding: 0 12px !important;
+  padding: 0 10px !important;
   height: 36px !important;
+  font-size: 0.78rem !important;
 }
 
 @media (max-width: 1120px) {
@@ -7528,17 +7534,18 @@ body.dark-mode .basket-qa th {
   flex-wrap: nowrap !important;
   justify-content: flex-start !important;
   align-items: center !important;
-  gap: 5px !important;
+  gap: 4px !important;
   margin-top: auto !important;
   padding-top: 8px !important;
   border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  min-width: 0 !important;
 }
 
 .question-card-unified-actions .card-btn {
   flex: 0 0 auto !important;
-  padding: 4px 8px !important;
-  font-size: 0.74rem !important;
-  min-height: 28px !important;
+  padding: 4px 6px !important;
+  font-size: 0.72rem !important;
+  min-height: 27px !important;
   white-space: nowrap !important;
 }
 
@@ -7546,27 +7553,28 @@ body.dark-mode .basket-qa th {
   margin-left: auto !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 4px !important;
-  font-size: 0.72rem !important;
+  gap: 3px !important;
+  font-size: 0.7rem !important;
+  flex-shrink: 0 !important;
 }
 
 .question-card-unified-actions .quick-points span {
-  font-size: 0.72rem !important;
+  font-size: 0.7rem !important;
 }
 
 .question-card-unified-actions .quick-points input {
-  width: 42px !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 2px 4px !important;
+  width: 36px !important;
+  height: 27px !important;
+  min-height: 27px !important;
+  padding: 2px 3px !important;
   text-align: center !important;
-  font-size: 0.76rem !important;
+  font-size: 0.74rem !important;
 }
 
 .question-card-unified-actions .delete-question-btn {
-  min-height: 28px !important;
-  padding: 4px 8px !important;
-  font-size: 0.74rem !important;
+  min-height: 27px !important;
+  padding: 4px 7px !important;
+  font-size: 0.72rem !important;
   flex: 0 0 auto !important;
 }
 
