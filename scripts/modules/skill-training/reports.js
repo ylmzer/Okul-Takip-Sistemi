@@ -1219,7 +1219,7 @@ const monthlyGuidanceTopics = [
   { question: "3. Öğrenci devam durumu günlük olarak takip ediliyor mu?", answer: "Devamsızlık günlük olarak takip ediliyor." },
   { question: "4. Meslek eğitimi çalışmaları puanla değerlendiriliyor mu?", answer: "Mesleki çalışmalar puanla değerlendiriliyor." },
   { question: "5. Yapılan işlerle ilgili olarak her öğrenciye iş dosyası tutuluyor mu?", answer: "Öğrenciler iş dosyası tutturuluyor." },
-  { question: "6. Öğrencilere 3308 sayılı Kanunun 25 inci maddesine göre aylık ücret ödeniyor mu?", answer: () => (els.skillMonthlyWagePaid?.checked ? "Aylık ücret ödeniyor." : ".....") },
+  { question: "6. Öğrencilere 3308 sayılı Kanunun 25 inci maddesine göre aylık ücret ödeniyor mu?", answer: () => (els.skillMonthlyWagePaid?.checked ? "Ücret ödeniyor" : "Ücret ..............") },
   { question: "7. Meslek eğitimi, çalışma saatlerinde yapılıyor mu?", answer: "Meslek eğitimi, çalışma saatlerinde yapılıyor." },
   { question: "8. İş güvenliği konusunda öğrencilere yeterli bilgi veriliyor ve gerekli tedbirler alınıyor mu?", answer: "Yeterli bilgi veriliyor ve gerekli tedbirler alınıyor." },
   { question: "9. Öğrenciler disiplin, kılık-kıyafet ve işletmenin kurallarına uyuyor mu?", answer: "Öğrenciler işletmenin kurallarına uyuyor." },
