@@ -187,6 +187,7 @@ function renderBulkToolbar(visibleQuestions = filteredQuestions()) {
   const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => bulkSelectedQuestionIds.has(id));
   els.bulkQuestionCount.textContent = `${selectedIds.length} soru seçildi`;
   els.deleteSelectedQuestionsBtn.disabled = selectedIds.length === 0;
+  if (els.applyBulkPointsBtn) els.applyBulkPointsBtn.disabled = selectedIds.length === 0;
   els.toggleVisibleQuestionsBtn.disabled = visibleIds.length === 0;
   els.toggleVisibleQuestionsBtn.textContent = allVisibleSelected ? "Görünen seçimi kaldır" : "Hepsini seç";
 }
@@ -218,10 +219,11 @@ function renderQuestions() {
         <button class="card-btn card-btn-primary" type="button" data-action="toggle">${isSelected ? "✓ Sınavda" : "+ Sınava ekle"}</button>
         <button class="card-btn card-btn-soft" type="button" data-action="preview" title="Soru ve cevabı önizle">Önizle</button>
         <button class="card-btn card-btn-plain" type="button" data-action="edit" title="Soruyu düzenle">Düzenle</button>
-        <label class="quick-points" title="Soru puanı">
-          <span>Puan</span>
-          <input type="number" min="1" value="${question.points}" data-action="points" />
-        </label>
+        <div class="quick-points points-stepper" title="Soru puanı (Shift+tık: ±5)">
+          <button type="button" class="points-step-btn" data-action="points-dec" aria-label="Puanı azalt">−</button>
+          <input type="number" min="1" max="100" value="${question.points}" data-action="points" aria-label="Soru puanı" />
+          <button type="button" class="points-step-btn" data-action="points-inc" aria-label="Puanı artır">+</button>
+        </div>
         <button class="delete-question-btn" type="button" data-action="delete" title="Soruyu sil" aria-label="Soruyu sil">Sil</button>
       </div>
     `;
@@ -229,6 +231,8 @@ function renderQuestions() {
     card.querySelector('[data-action="preview"]').addEventListener("click", () => openQuestionPreview(question.id));
     card.querySelector('[data-action="edit"]').addEventListener("click", () => editQuestion(question.id));
     card.querySelector('[data-action="points"]').addEventListener("change", (event) => updateQuestionPoints(question.id, event.target.value));
+    card.querySelector('[data-action="points-dec"]').addEventListener("click", (event) => updateQuestionPoints(question.id, Number(question.points || 1) - (event.shiftKey ? 5 : 1)));
+    card.querySelector('[data-action="points-inc"]').addEventListener("click", (event) => updateQuestionPoints(question.id, Number(question.points || 1) + (event.shiftKey ? 5 : 1)));
     card.querySelector('[data-action="delete"]').addEventListener("click", () => deleteQuestionById(question.id));
     card.querySelector('[data-action="bulk-select"]').addEventListener("change", (event) => {
       if (event.target.checked) {
@@ -259,14 +263,17 @@ function renderSelectedQuestions() {
         <small>${questionTypes[question.type]} · ${question.topic || "Birim yok"}${examScopeLabel(question) ? ` · ${examScopeLabel(question)}` : ""} · ${question.points} puan</small>
       </div>
       <div class="selected-actions">
-        <label class="quick-points selected-points">
-          <span>Puan</span>
-          <input type="number" min="1" value="${question.points}" data-action="points" />
-        </label>
+        <div class="quick-points selected-points points-stepper" title="Soru puanı (Shift+tık: ±5)">
+          <button type="button" class="points-step-btn" data-action="points-dec" aria-label="Puanı azalt">−</button>
+          <input type="number" min="1" max="100" value="${question.points}" data-action="points" aria-label="Soru puanı" />
+          <button type="button" class="points-step-btn" data-action="points-inc" aria-label="Puanı artır">+</button>
+        </div>
         <button class="ghost-action" data-action="remove" type="button">Çıkar</button>
       </div>
     `;
     row.querySelector('[data-action="points"]').addEventListener("change", (event) => updateQuestionPoints(question.id, event.target.value));
+    row.querySelector('[data-action="points-dec"]').addEventListener("click", (event) => updateQuestionPoints(question.id, Number(question.points || 1) - (event.shiftKey ? 5 : 1)));
+    row.querySelector('[data-action="points-inc"]').addEventListener("click", (event) => updateQuestionPoints(question.id, Number(question.points || 1) + (event.shiftKey ? 5 : 1)));
     row.querySelector('[data-action="remove"]').addEventListener("click", () => toggleQuestion(question.id));
     els.selectedList.append(row);
   });
@@ -1095,6 +1102,47 @@ function toggleQuestion(id) {
   if (els.questionPreviewDialog.open && currentPreviewQuestionId === id) {
     renderQuestionPreview();
   }
+}
+
+function applyBulkQuestionPoints() {
+  const selectedIds = selectedBulkQuestions();
+  if (!selectedIds.length) return;
+  const points = Math.min(100, Math.max(1, Number(els.bulkPointsInput?.value || 10)));
+  const idSet = new Set(selectedIds);
+  state.questions = state.questions.map((question) => idSet.has(question.id) ? { ...question, points } : question);
+  saveState();
+  renderMetrics();
+  renderQuestions();
+  renderSelectedQuestions();
+  renderExamCart();
+  renderExamArchive();
+  renderExamAnalysis();
+  showToast(`${selectedIds.length} sorunun puanı ${points} olarak güncellendi.`);
+}
+
+function distributeExamPointsEqually(targetTotal = 100) {
+  const selected = selectedQuestions();
+  if (!selected.length) {
+    showToast("Önce sınava en az bir soru ekleyin.");
+    return;
+  }
+  const base = Math.floor(targetTotal / selected.length);
+  const remainder = targetTotal % selected.length;
+  const pointMap = new Map();
+  selected.forEach((question, index) => {
+    pointMap.set(question.id, Math.max(1, base + (index < remainder ? 1 : 0)));
+  });
+  state.questions = state.questions.map((question) => (
+    pointMap.has(question.id) ? { ...question, points: pointMap.get(question.id) } : question
+  ));
+  saveState();
+  renderMetrics();
+  renderQuestions();
+  renderSelectedQuestions();
+  renderExamCart();
+  renderExamArchive();
+  renderExamAnalysis();
+  showToast(`${selected.length} soruya toplam ${targetTotal} puan eşit dağıtıldı.`);
 }
 
 function updateQuestionPoints(id, value) {

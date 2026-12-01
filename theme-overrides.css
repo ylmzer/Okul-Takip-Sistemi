@@ -7831,4 +7831,98 @@ body.dark-mode .basket-qa th {
   }
 }
 
+/* Hizli Puanlama & Toplu Puan Kontrolleri */
+.bulk-toolbar-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.bulk-points-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+#bulkPointsInput {
+  width: 54px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 6px !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  -moz-appearance: textfield !important;
+}
+
+#bulkPointsInput::-webkit-outer-spin-button,
+#bulkPointsInput::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.points-stepper {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+.points-stepper input {
+  width: 44px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 2px 4px !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  -moz-appearance: textfield !important;
+}
+
+.points-stepper input::-webkit-outer-spin-button,
+.points-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.points-step-btn {
+  width: 24px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+.points-step-btn:hover {
+  background: rgba(20, 184, 166, 0.24) !important;
+  border-color: rgba(45, 212, 191, 0.55) !important;
+  color: #99f6e4 !important;
+}
+
+#distribute100PointsBtn {
+  background: rgba(20, 184, 166, 0.16) !important;
+  border: 1px solid rgba(45, 212, 191, 0.42) !important;
+  color: #5eead4 !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+}
+
+#distribute100PointsBtn:hover {
+  background: rgba(20, 184, 166, 0.28) !important;
+  border-color: rgba(45, 212, 191, 0.65) !important;
+  color: #ccfbf1 !important;
+}
+
 

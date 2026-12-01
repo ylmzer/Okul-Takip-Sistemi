@@ -45,6 +45,8 @@ els.questionPreviewDialog.addEventListener("close", () => {
 });
 els.toggleVisibleQuestionsBtn.addEventListener("click", toggleVisibleQuestionSelection);
 els.deleteSelectedQuestionsBtn.addEventListener("click", deleteBulkQuestions);
+if (els.applyBulkPointsBtn) els.applyBulkPointsBtn.addEventListener("click", applyBulkQuestionPoints);
+if (els.distribute100PointsBtn) els.distribute100PointsBtn.addEventListener("click", () => distributeExamPointsEqually(100));
 els.questionType.addEventListener("change", updateTypePanels);
 els.addChoiceBtn.addEventListener("click", () => {
   if (els.choiceList.children.length >= choiceLabels.length) return;
